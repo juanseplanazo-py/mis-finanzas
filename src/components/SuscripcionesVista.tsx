@@ -145,7 +145,7 @@ export default function SuscripcionesVista() {
 
           <div className="mb-4 rounded-2xl border border-slate-200 bg-white p-3">
             <div className="mb-2 flex items-center justify-between">
-              <p className="px-1 text-sm font-semibold capitalize text-slate-900">
+              <p className="px-1 text-sm font-semibold text-slate-900 first-letter:uppercase">
                 {nombreMes}
               </p>
               <div className="flex gap-1">
