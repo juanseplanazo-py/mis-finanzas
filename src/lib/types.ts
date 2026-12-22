@@ -75,6 +75,33 @@ export type NuevaDeudaAFavor = Pick<
 export type DeudaMia = Omit<DeudaAFavor, "periodo_id">;
 export type NuevaDeudaMia = NuevaDeudaAFavor;
 
+// --- Suscripciones --------------------------------------------------------
+export interface Suscripcion {
+  id: string;
+  nombre: string;
+  monto_estimado: number; // Gs, con impuestos
+  dia_cobro: number; // 1-31
+  gasto_razon: string | null; // gasto vinculado (razón + concepto)
+  gasto_concepto: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export type NuevaSuscripcion = Pick<
+  Suscripcion,
+  "nombre" | "monto_estimado" | "dia_cobro" | "gasto_razon" | "gasto_concepto"
+>;
+
+export interface SuscripcionCobro {
+  id: string;
+  suscripcion_id: string;
+  mes: string; // "YYYY-MM-01"
+  fecha: string;
+  monto: number;
+  movimiento_id: string | null;
+  created_at: string;
+}
+
 // --- Metas de ahorro (el progreso se lee del saldo vinculado) --------------
 export type OrigenMeta = "fondo" | "cuenta";
 

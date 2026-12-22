@@ -1,5 +1,10 @@
 import Link from "next/link";
-import { ChevronRight, CreditCard, HandCoins } from "lucide-react";
+import {
+  CalendarDays,
+  ChevronRight,
+  CreditCard,
+  HandCoins,
+} from "lucide-react";
 import PageHeader from "@/components/PageHeader";
 
 const secciones = [
@@ -14,6 +19,12 @@ const secciones = [
     icon: HandCoins,
     titulo: "Me deben · Yo debo",
     sub: "Plata que te deben y plata que debés",
+  },
+  {
+    href: "/suscripciones",
+    icon: CalendarDays,
+    titulo: "Suscripciones",
+    sub: "Calendario de cobros y lo que te cobraron",
   },
 ];
 

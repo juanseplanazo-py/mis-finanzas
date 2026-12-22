@@ -14,6 +14,9 @@ import type {
   NuevoFondoMovimiento,
   MetaAhorro,
   NuevaMetaAhorro,
+  Suscripcion,
+  NuevaSuscripcion,
+  SuscripcionCobro,
   Ahorro,
   NuevoAhorro,
   TarjetaCredito,
@@ -405,6 +408,67 @@ export async function updateDeudaMia(
 
 export async function deleteDeudaMia(id: string): Promise<void> {
   const { error } = await supabase.from("deudas_mias").delete().eq("id", id);
+  if (error) throw error;
+}
+
+// ===== Suscripciones =======================================================
+
+export async function fetchSuscripciones(): Promise<Suscripcion[]> {
+  const { data, error } = await supabase
+    .from("suscripciones")
+    .select("*")
+    .order("dia_cobro", { ascending: true });
+  if (error) throw error;
+  return (data as Suscripcion[]) ?? [];
+}
+
+export async function insertSuscripcion(s: NuevaSuscripcion): Promise<void> {
+  const { error } = await supabase.from("suscripciones").insert(s);
+  if (error) throw error;
+}
+
+export async function updateSuscripcion(
+  id: string,
+  s: NuevaSuscripcion,
+): Promise<void> {
+  const { error } = await supabase.from("suscripciones").update(s).eq("id", id);
+  if (error) throw error;
+}
+
+export async function deleteSuscripcion(id: string): Promise<void> {
+  const { error } = await supabase.from("suscripciones").delete().eq("id", id);
+  if (error) throw error;
+}
+
+export async function fetchCobros(): Promise<SuscripcionCobro[]> {
+  const { data, error } = await supabase
+    .from("suscripcion_cobros")
+    .select("*")
+    .order("mes", { ascending: true });
+  if (error) throw error;
+  return (data as SuscripcionCobro[]) ?? [];
+}
+
+/** Confirma un cobro; si `movimientoId` viene, lo suma a ese gasto (atómico). */
+export async function confirmarCobro(p: {
+  suscripcionId: string;
+  mes: string;
+  fecha: string;
+  monto: number;
+  movimientoId: string | null;
+}): Promise<void> {
+  const { error } = await supabase.rpc("confirmar_cobro", {
+    p_suscripcion: p.suscripcionId,
+    p_mes: p.mes,
+    p_fecha: p.fecha,
+    p_monto: p.monto,
+    p_movimiento: p.movimientoId,
+  });
+  if (error) throw error;
+}
+
+export async function deshacerCobro(cobroId: string): Promise<void> {
+  const { error } = await supabase.rpc("deshacer_cobro", { p_cobro: cobroId });
   if (error) throw error;
 }
 

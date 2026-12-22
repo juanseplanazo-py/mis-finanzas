@@ -26,7 +26,7 @@ const items: {
     href: "/mas",
     label: "Más",
     icon: Ellipsis,
-    tambien: ["/tarjetas", "/me-deben"],
+    tambien: ["/tarjetas", "/me-deben", "/suscripciones"],
   },
 ];
 
